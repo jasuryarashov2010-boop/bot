@@ -1,0 +1,29 @@
+TEST: Oq Kema — namunaviy test
+ASAR: Oq Kema
+MUALLIF: Chingiz Aytmatov
+
+SAVOL 1:
+Oq Kema asarining muallifi kim?
+
+A) Chingiz Aytmatov
+B) O‘tkir Hoshimov
+C) Abdulla Qahhor
+D) Cho‘lpon
+
+TOGRI_JAVOB: A
+IZOH: Oq Kema asari Chingiz Aytmatov tomonidan yozilgan.
+
+---
+
+SAVOL 2:
+Telegramdagi quiz-testda to‘g‘ri javob qaysi maydon orqali belgilanadi?
+
+A) SAVOL
+B) TOGRI_JAVOB
+C) MUALLIF
+D) TEST
+
+TOGRI_JAVOB: B
+IZOH: TXT faylida TOGRI_JAVOB maydoni to‘g‘ri variantni belgilaydi.
+
+---

@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: asarlar-dunyosi-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.main
+    healthCheckPath: /healthz
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: QUIZ_CHANNEL_ID
+        sync: false
+      - key: CONTEST_ANNOUNCE_CHANNEL_ID
+        sync: false
+      - key: MAIN_CHANNEL_ID
+        sync: false
+      - key: APP_MODE
+        value: webhook
+      - key: TIMEZONE
+        value: Asia/Tashkent
+      - key: SCHEDULER_INTERVAL_SECONDS
+        value: "10"
+      - key: MAX_TXT_BYTES
+        value: "1000000"
+      - key: LOG_LEVEL
+        value: INFO

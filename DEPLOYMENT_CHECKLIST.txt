@@ -1,0 +1,65 @@
+ASARLAR DUNYOSI BOT — ISHGA TUSHIRISH RO'YXATI
+
+1) BOTFATHER
+- Bot yarating va BOT_TOKEN oling.
+- Bot username ni BOT_USERNAME ga yozing.
+
+2) TELEGRAM KANALLAR
+- Botni @asarlarx kanaliga administrator qiling.
+- Tanlov e’lonlari kanalida botga post joylash huquqini bering.
+- Post joylash huquqini yoqing.
+- Har bir tanlovdagi majburiy kanallarga ham botni administrator qiling, obunani tekshirishi uchun.
+- Quiz kanalining raqamli chat ID sini aniqlab QUIZ_CHANNEL_ID ga yozing.
+
+3) RENDER XIZMATLARI
+- Python Web Service yarating va ushbu loyihani ulang.
+- PostgreSQL yarating; internal URL ni DATABASE_URL ga kiriting.
+- Key Value (Redis-compatible) yarating; internal URL ni REDIS_URL ga kiriting.
+- Web service uchun render.yaml ishlating.
+
+4) ENVIRONMENT VARIABLES
+- BOT_TOKEN
+- BOT_USERNAME
+- ADMIN_IDS (vergul bilan ajratilgan Telegram ID lar)
+- OWNER_ID
+- DATABASE_URL
+- REDIS_URL
+- WEBHOOK_SECRET (kamida 16 belgi, faqat A-Z, a-z, 0-9, _ va -)
+- QUIZ_CHANNEL_ID (odatda -100...)
+- CONTEST_ANNOUNCE_CHANNEL_ID (tanlov e’lonlari chiqadigan kanal, -100...; bo‘sh bo‘lsa MAIN_CHANNEL_ID ishlatiladi)
+- MAIN_CHANNEL_ID (ixtiyoriy e’lon kanali fallback)
+- TIMEZONE=Asia/Tashkent
+- APP_MODE=webhook
+
+5) DEPLOY
+- Build: pip install -r requirements.txt
+- Start: python -m app.main
+- Health check: /healthz
+- Birinchi ishga tushishda SQL jadvallari avtomatik yaratiladi.
+
+6) BOT ICHIDA
+- /admin yuboring.
+- Tanlov yarating.
+- Tanlov uchun majburiy kanallarni qo'shing.
+- TXT Quiz yuklash bo'limidan test faylini yuboring.
+- Sana/soat, poll davomiyligi, savollar oralig'i va natija kechikishini kiriting.
+- Test jadvalini tasdiqlang.
+
+7) MUHIM CHEKLOVLAR
+- Kanal Quiz Poll anonim: bot faqat umumiy ovozlar statistikasini ko'radi, individual ball jadvali tuzmaydi.
+- Render Free uyqu rejimi testning belgilangan vaqtda chiqishini kechiktirishi mumkin.
+- Render Free Postgres 30 kundan keyin tugaydi; muhim ma'lumotni eksport qiling yoki doimiy tarifga o'ting.
+- Redis faqat vaqtinchalik FSM holatlari uchun ishlatiladi; asosiy ma'lumot PostgreSQLda.
+- Haqiqiy musobaqalarni aniq vaqtda o'tkazish uchun doimiy ishlaydigan hosting va zaxira nusxalar tavsiya etiladi.
+
+8) TANLOV E’LONI
+- Admin panelda Tanlov e’lonlari bo‘limini oching.
+- Yangi tanlov yaratilgach, E’lonni ko‘rish tugmasini bosing.
+- Previewni tekshirib, Kanalga yuborishni tasdiqlash tugmasini bosing.
+- Kanal postidagi yashil tugma foydalanuvchini botdagi mos tanlovga olib boradi.
+
+9) UPTIMEROBOT
+- HTTP(s) monitor yarating.
+- URL: https://<render-service>.onrender.com/healthz
+- Free monitor interval odatda 5 daqiqa.
+- HTTP 200 qaytishini tekshiring.
